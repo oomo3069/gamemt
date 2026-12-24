@@ -1,437 +1,813 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>เกมแยกขยะอนุรักษ์สิ่งแวดล้อม</title>
-<meta name="claude:search" content="A Thai-language picture quiz about renewable energy, reducing global warming, conservation and sorting waste into green, blue and red bins. One random question per play; picking all 3 correct pictures out of 6 shows a prize screen. Has a button to switch to the Burmese version.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-  :root{
-    --bg1:#e8f7ee; --bg2:#c9ecd6;
-    --ink:#14372a; --muted:#4f6f61;
-    --brand:#1f9d5c; --brand-d:#157a46;
-    --card:#ffffff; --line:#d5e9dd;
-    --ok:#18a058; --bad:#e5484d; --sel:#2f7cf6;
-    --radius:18px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-  html,body{height:100%}
-  body{
-    font-family:'Kanit',system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
-    color:var(--ink);
-    background:
-      radial-gradient(circle at 10% 10%, #ffffff88 0 120px, transparent 121px),
-      radial-gradient(circle at 90% 85%, #ffffff66 0 160px, transparent 161px),
-      linear-gradient(160deg,var(--bg1),var(--bg2));
-    min-height:100vh;
-    display:flex;flex-direction:column;align-items:center;
-    padding:clamp(12px,3vw,32px);
-    line-height:1.5;
-  }
-  .wrap{width:100%;max-width:960px;flex:1;display:flex;flex-direction:column}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เกมแยกขยะอนุรักษ์สิ่งแวดล้อม</title>
+  <meta name="claude:search"
+    content="A Thai-language picture quiz about renewable energy, reducing global warming, conservation and sorting waste into green, blue and red bins. One random question per play; picking all 3 correct pictures out of 6 shows a prize screen. Has a button to switch to the Burmese version.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @media (prefers-reduced-motion:reduce) {
 
-  .langbar{display:flex;justify-content:flex-end;margin-bottom:6px}
-  .lang-btn{
-    font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;
-    background:#fff;color:var(--brand-d);border:2px solid var(--line);border-radius:999px;
-    padding:8px 16px;min-height:44px;display:inline-flex;align-items:center;gap:6px;
-    box-shadow:0 2px 8px #1f9d5c22;
-  }
-  .lang-btn:hover{background:#f2faf5}
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
 
-  header{text-align:center;margin-bottom:clamp(12px,2.5vw,24px)}
-  .logo{font-size:clamp(40px,8vw,64px);line-height:1;animation:float 3s ease-in-out infinite}
-  h1{
-    font-size:clamp(24px,5.5vw,44px);font-weight:700;line-height:1.3;
-    background:linear-gradient(90deg,#157a46,#1f9d5c,#2bb673);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    margin-top:6px;
-  }
-  .subtitle{color:var(--muted);font-size:clamp(14px,2.4vw,17px);margin-top:4px}
-  @keyframes float{50%{transform:translateY(-6px)}}
+    :root {
+      --bg1: #e8f7ee;
+      --bg2: #c9ecd6;
+      --ink: #14372a;
+      --muted: #4f6f61;
+      --brand: #1f9d5c;
+      --brand-d: #157a46;
+      --card: #ffffff;
+      --line: #d5e9dd;
+      --ok: #18a058;
+      --bad: #e5484d;
+      --sel: #2f7cf6;
+      --radius: 18px;
+    }
 
-  .panel{
-    background:var(--card);border-radius:24px;
-    box-shadow:0 10px 30px #1f9d5c22, 0 2px 6px #0000000d;
-    padding:clamp(16px,3.5vw,32px);
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      min-width: 0
+    }
 
-  .start{text-align:center;max-width:620px;margin:0 auto;width:100%}
-  .start p{color:var(--muted);margin:10px 0 18px;font-size:clamp(15px,2.4vw,17px)}
-  .rules{list-style:none;text-align:left;display:grid;gap:10px;margin:0 auto 22px;max-width:480px}
-  .rules li{background:#f2faf5;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:clamp(14px,2.3vw,16px)}
-  .bins{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-  .bin{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:14px;color:#fff}
-  .bin.green{background:#1f9d5c}.bin.blue{background:#2f7cf6}.bin.red{background:#e5484d}
+    html,
+    body {
+      height: 100%
+    }
 
-  .btn{
-    font-family:inherit;font-size:clamp(15px,2.4vw,17px);font-weight:600;
-    border:none;border-radius:14px;cursor:pointer;
-    padding:12px 22px;min-height:48px;
-    transition:transform .15s, box-shadow .15s, background .15s, opacity .15s;
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;
-  }
-  .btn:active{transform:scale(.97)}
-  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px #1f9d5c55}
-  .btn-primary:hover{background:var(--brand-d)}
-  .btn-primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-  .btn-ghost{background:#eef7f1;color:var(--brand-d);border:2px solid var(--line)}
-  .btn-ghost:hover{background:#e2f3e9}
-  .btn-lg{padding:14px 34px;font-size:clamp(17px,3vw,20px)}
+    body {
+      font-family: 'Kanit', system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #ffffff88 0 120px, transparent 121px),
+        radial-gradient(circle at 90% 85%, #ffffff66 0 160px, transparent 161px),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(12px, 3vw, 32px);
+      line-height: 1.5;
+    }
 
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-  .chip{background:#f2faf5;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:clamp(13px,2.2vw,15px)}
+    .wrap {
+      width: 100%;
+      max-width: 960px;
+      flex: 1;
+      display: flex;
+      flex-direction: column
+    }
 
-  .q-head{text-align:center;margin-bottom:16px}
-  .q-cat{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:6px 16px;border-radius:999px;color:#fff;font-weight:600;
-    font-size:clamp(14px,2.4vw,16px);margin-bottom:8px;
-  }
-  .q-title{font-size:clamp(19px,3.8vw,26px);font-weight:600;line-height:1.4}
-  .q-hint{color:var(--muted);font-size:clamp(13px,2.2vw,15px);margin-top:4px}
+    .langbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 6px
+    }
 
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,16px)}
-  @media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .lang-btn {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      background: #fff;
+      color: var(--brand-d);
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 16px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px #1f9d5c22;
+    }
 
-  .opt{
-    position:relative;background:#fbfefc;border:3px solid var(--line);
-    border-radius:var(--radius);cursor:pointer;
-    padding:clamp(12px,2vw,18px) 8px;
-    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;
-    font-family:inherit;color:var(--ink);
-    transition:transform .15s,border-color .15s,box-shadow .15s,background .15s;
-    min-height:clamp(150px,34vw,200px);
-    -webkit-tap-highlight-color:transparent;
-  }
-  @media (hover:hover){.opt:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 8px 18px #0000001a}}
-  .opt .pic{font-size:clamp(44px,11vw,68px);line-height:1;display:flex;align-items:center;justify-content:center;height:clamp(90px,24vw,150px);width:100%}
-  .opt .pic img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
-  .opt .lbl{font-size:clamp(13px,2.3vw,16px);font-weight:500;text-align:center;line-height:1.4;overflow-wrap:break-word}
-  .opt .mark{
-    position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;
-    transform:scale(0);transition:transform .2s;
-  }
-  .opt.selected{border-color:var(--sel);background:#eef4ff}
-  .opt.selected .mark{transform:scale(1);background:var(--sel)}
-  .opt:disabled{cursor:default}
-  .opt.right{border-color:var(--ok);background:#e9f8ef}
-  .opt.right .mark{transform:scale(1);background:var(--ok)}
-  .opt.wrong{border-color:var(--bad);background:#fdecec;animation:shake .35s}
-  .opt.wrong .mark{transform:scale(1);background:var(--bad)}
-  .opt.missed{border-color:var(--ok);border-style:dashed}
-  .opt.dim{opacity:.5}
-  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+    .lang-btn:hover {
+      background: #f2faf5
+    }
 
-  .feedback{text-align:center;font-weight:600;font-size:clamp(16px,3vw,20px);margin:16px 0 4px;min-height:1.5em}
-  .feedback.ok{color:var(--ok)} .feedback.bad{color:var(--bad)}
-  .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .actions .btn{flex:1 1 200px;max-width:340px}
+    header {
+      text-align: center;
+      margin-bottom: clamp(12px, 2.5vw, 24px)
+    }
 
-  .result{text-align:center;max-width:560px;margin:0 auto;width:100%}
-  .big{font-size:clamp(56px,14vw,96px);line-height:1}
-  .score{font-size:clamp(32px,8vw,52px);font-weight:700;color:var(--brand-d);margin:8px 0;line-height:1.3}
+    .logo {
+      font-size: clamp(40px, 8vw, 64px);
+      line-height: 1;
+      animation: float 3s ease-in-out infinite
+    }
 
-  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
-  .hidden{display:none !important}
-  .fade{animation:fade .35s ease}
-  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-</style>
+    h1 {
+      font-size: clamp(24px, 5.5vw, 44px);
+      font-weight: 700;
+      line-height: 1.3;
+      background: linear-gradient(90deg, #157a46, #1f9d5c, #2bb673);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-top: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: clamp(14px, 2.4vw, 17px);
+      margin-top: 4px
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-6px)
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px #1f9d5c22, 0 2px 6px #0000000d;
+      padding: clamp(16px, 3.5vw, 32px);
+    }
+
+    .start {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto;
+      width: 100%
+    }
+
+    .start p {
+      color: var(--muted);
+      margin: 10px 0 18px;
+      font-size: clamp(15px, 2.4vw, 17px)
+    }
+
+    .rules {
+      list-style: none;
+      text-align: left;
+      display: grid;
+      gap: 10px;
+      margin: 0 auto 22px;
+      max-width: 480px
+    }
+
+    .rules li {
+      background: #f2faf5;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: clamp(14px, 2.3vw, 16px)
+    }
+
+    .bins {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px
+    }
+
+    .bin {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      color: #fff
+    }
+
+    .bin.green {
+      background: #1f9d5c
+    }
+
+    .bin.blue {
+      background: #2f7cf6
+    }
+
+    .bin.red {
+      background: #e5484d
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: clamp(15px, 2.4vw, 17px);
+      font-weight: 600;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      padding: 12px 22px;
+      min-height: 48px;
+      transition: transform .15s, box-shadow .15s, background .15s, opacity .15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(.97)
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 6px 16px #1f9d5c55
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-d)
+    }
+
+    .btn-primary:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      box-shadow: none
+    }
+
+    .btn-ghost {
+      background: #eef7f1;
+      color: var(--brand-d);
+      border: 2px solid var(--line)
+    }
+
+    .btn-ghost:hover {
+      background: #e2f3e9
+    }
+
+    .btn-lg {
+      padding: 14px 34px;
+      font-size: clamp(17px, 3vw, 20px)
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px
+    }
+
+    .chip {
+      background: #f2faf5;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 500;
+      font-size: clamp(13px, 2.2vw, 15px)
+    }
+
+    .q-head {
+      text-align: center;
+      margin-bottom: 16px
+    }
+
+    .q-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: 600;
+      font-size: clamp(14px, 2.4vw, 16px);
+      margin-bottom: 8px;
+    }
+
+    .q-title {
+      font-size: clamp(19px, 3.8vw, 26px);
+      font-weight: 600;
+      line-height: 1.4
+    }
+
+    .q-hint {
+      color: var(--muted);
+      font-size: clamp(13px, 2.2vw, 15px);
+      margin-top: 4px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(10px, 2vw, 16px)
+    }
+
+    @media (min-width:640px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+    }
+
+    .opt {
+      position: relative;
+      background: #fbfefc;
+      border: 3px solid var(--line);
+      border-radius: var(--radius);
+      cursor: pointer;
+      padding: clamp(12px, 2vw, 18px) 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      font-family: inherit;
+      color: var(--ink);
+      transition: transform .15s, border-color .15s, box-shadow .15s, background .15s;
+      min-height: clamp(150px, 34vw, 200px);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (hover:hover) {
+      .opt:hover:not(:disabled) {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 18px #0000001a
+      }
+    }
+
+    .opt .pic {
+      font-size: clamp(44px, 11vw, 68px);
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: clamp(90px, 24vw, 150px);
+      width: 100%
+    }
+
+    .opt .pic img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 10px
+    }
+
+    .opt .lbl {
+      font-size: clamp(13px, 2.3vw, 16px);
+      font-weight: 500;
+      text-align: center;
+      line-height: 1.4;
+      overflow-wrap: break-word
+    }
+
+    .opt .mark {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      transform: scale(0);
+      transition: transform .2s;
+    }
+
+    .opt.selected {
+      border-color: var(--sel);
+      background: #eef4ff
+    }
+
+    .opt.selected .mark {
+      transform: scale(1);
+      background: var(--sel)
+    }
+
+    .opt:disabled {
+      cursor: default
+    }
+
+    .opt.right {
+      border-color: var(--ok);
+      background: #e9f8ef
+    }
+
+    .opt.right .mark {
+      transform: scale(1);
+      background: var(--ok)
+    }
+
+    .opt.wrong {
+      border-color: var(--bad);
+      background: #fdecec;
+      animation: shake .35s
+    }
+
+    .opt.wrong .mark {
+      transform: scale(1);
+      background: var(--bad)
+    }
+
+    .opt.missed {
+      border-color: var(--ok);
+      border-style: dashed
+    }
+
+    .opt.dim {
+      opacity: .5
+    }
+
+    @keyframes shake {
+      25% {
+        transform: translateX(-5px)
+      }
+
+      75% {
+        transform: translateX(5px)
+      }
+    }
+
+    .feedback {
+      text-align: center;
+      font-weight: 600;
+      font-size: clamp(16px, 3vw, 20px);
+      margin: 16px 0 4px;
+      min-height: 1.5em
+    }
+
+    .feedback.ok {
+      color: var(--ok)
+    }
+
+    .feedback.bad {
+      color: var(--bad)
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px
+    }
+
+    .actions .btn {
+      flex: 1 1 200px;
+      max-width: 340px
+    }
+
+    .result {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto;
+      width: 100%
+    }
+
+    .big {
+      font-size: clamp(56px, 14vw, 96px);
+      line-height: 1
+    }
+
+    .score {
+      font-size: clamp(32px, 8vw, 52px);
+      font-weight: 700;
+      color: var(--brand-d);
+      margin: 8px 0;
+      line-height: 1.3
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 18px
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .fade {
+      animation: fade .35s ease
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="wrap">
-  <div class="langbar"><a class="lang-btn" href="index_fr.html">🇲🇲 မြန်မာ</a></div>
+  <div class="wrap">
+    <div class="langbar"><a class="lang-btn" href="index_fr.html">🇲🇲 မြန်မာ</a></div>
 
-  <!-- START -->
-  <section id="screen-start" class="panel start fade">
-    <p>ทดสอบความรู้เรื่องพลังงาน สิ่งแวดล้อม และการแยกขยะ</p>
-    <ul class="rules">
-      <li>🎲 ระบบจะ <b>สุ่ม 1 ข้อ</b> จาก 6 หมวด</li>
-      <li>🖼️ มี <b>6 ภาพ</b> ให้เลือกภาพที่ถูก <b>3 ภาพ</b></li>
-      <li>🎁 เลือกถูกครบทั้ง 3 ภาพ <b>รับของรางวัล!</b></li>
-    </ul>
-    <div class="bins">
-      <span class="bin green">🟢 ขยะเปียก/อินทรีย์</span>
-      <span class="bin blue">🔵 ขยะทั่วไป</span>
-      <span class="bin red">🔴 ขยะอันตราย</span>
-    </div>
-    <button class="btn btn-primary btn-lg" id="btn-start">▶ เริ่มเล่น</button>
-  </section>
 
-  <!-- GAME -->
-  <section id="screen-game" class="panel hidden">
-    <div class="topbar">
-      <span class="chip">🎁 ตอบถูกรับของรางวัล</span>
-      <button class="btn btn-ghost" id="btn-shuffle">🔀 สุ่มข้อใหม่</button>
-    </div>
 
-    <div class="q-head">
-      <div class="q-cat" id="q-cat"></div>
-      <div class="q-title" id="q-title"></div>
-      <div class="q-hint" id="q-hint"></div>
-    </div>
+    <!-- START -->
+    <section id="screen-start" class="panel start fade">
+      <header>
+        <div class="logo">♻️</div>
+        <h1>เกมแยกขยะอนุรักษ์สิ่งแวดล้อม</h1>
+        <div class="subtitle">เลือกภาพให้ตรงกับหัวข้อ ช่วยกันรักษ์โลก 🌏</div>
+      </header>
+      <p>ทดสอบความรู้เรื่องพลังงาน สิ่งแวดล้อม และการแยกขยะ</p>
+      <ul class="rules">
+        <li>🎲 ระบบจะ <b>สุ่ม 1 ข้อ</b> จาก 6 หมวด</li>
+        <li>🖼️ มี <b>6 ภาพ</b> ให้เลือกภาพที่ถูก <b>3 ภาพ</b></li>
+        <li>🎁 เลือกถูกครบทั้ง 3 ภาพ <b>รับของรางวัล!</b></li>
+      </ul>
+      <div class="bins">
+        <span class="bin green">🟢 ขยะเปียก/อินทรีย์</span>
+        <span class="bin blue">🔵 ขยะทั่วไป</span>
+        <span class="bin red">🔴 ขยะอันตราย</span>
+      </div>
+      <button class="btn btn-primary btn-lg" id="btn-start">▶ เริ่มเล่น</button>
+    </section>
 
-    <div class="grid" id="grid"></div>
+    <!-- GAME -->
+    <section id="screen-game" class="panel hidden">
+      <div class="topbar">
+        <span class="chip">🎁 ตอบถูกรับของรางวัล</span>
+        <button class="btn btn-ghost" id="btn-shuffle">🔀 สุ่มข้อใหม่</button>
+      </div>
 
-    <div class="feedback" id="feedback"></div>
-    <div class="actions">
-      <button class="btn btn-primary" id="btn-check" disabled>ตรวจคำตอบ</button>
-      <button class="btn btn-primary hidden" id="btn-next"></button>
-    </div>
-  </section>
+      <div class="q-head">
+        <div class="q-cat" id="q-cat"></div>
+        <div class="q-title" id="q-title"></div>
+        <div class="q-hint" id="q-hint"></div>
+      </div>
 
-  <!-- RESULT (ตอบถูก) -->
-  <section id="screen-result" class="panel result hidden">
-    <div class="big">🎁</div>
-    <div class="score">ยินดีด้วย!</div>
-    <div style="font-size:clamp(17px,3vw,21px);font-weight:500">คุณตอบถูกครบทั้ง 3 ภาพ</div>
-    <div id="r-cat" class="chip" style="display:inline-block;margin:14px 0"></div>
-    <div style="color:var(--muted);font-size:clamp(15px,2.6vw,18px);margin-bottom:20px">แสดงหน้าจอนี้กับเจ้าหน้าที่เพื่อรับของรางวัล 🌱</div>
-    <div class="actions">
-      <button class="btn btn-primary" id="btn-again">🔀 เล่นใหม่</button>
-    </div>
-  </section>
+      <div class="grid" id="grid"></div>
 
-  <footer>ทิ้งขยะให้ถูกถัง ช่วยลดโลกร้อน 🌱</footer>
-</div>
+      <div class="feedback" id="feedback"></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-check" disabled>ตรวจคำตอบ</button>
+        <button class="btn btn-primary hidden" id="btn-next"></button>
+      </div>
+    </section>
 
-<script>
-/* =========================================================
-   ข้อมูลคำถาม — แยกตัวแปรของแต่ละข้อ
-   correct = ภาพที่ถูก 3 ภาพ (ใช้ครบทั้ง 3 เสมอ)
-   wrong   = ภาพที่ผิด → ทุกข้อรวมเป็น "กองข้อผิด" กองเดียว
-             แต่ละรอบจะสุ่มข้อผิด 3 ภาพจากกองนี้
-   type    = ประเภทจริงของภาพนั้น (green / blue / red / none)
-             ใช้กันไม่ให้สุ่มภาพที่จริง ๆ แล้ว "ถูก" สำหรับข้อนั้นมาเป็นข้อผิด
-             เช่น ข้อถังสีแดง จะไม่สุ่ม "หลอดไฟ" จากข้อถังเขียวมาเป็นข้อผิด
-   ใส่รูปจริงได้ที่ img: 'images/xxx.png' (ถ้าว่าง จะใช้ emoji แทน)
-   ========================================================= */
+    <!-- RESULT (ตอบถูก) -->
+    <section id="screen-result" class="panel result hidden">
+      <div class="big">🎁</div>
+      <div class="score">ยินดีด้วย!</div>
+      <div style="font-size:clamp(17px,3vw,21px);font-weight:500">คุณตอบถูกครบทั้ง 3 ภาพ</div>
+      <div id="r-cat" class="chip" style="display:inline-block;margin:14px 0"></div>
+      <div style="color:var(--muted);font-size:clamp(15px,2.6vw,18px);margin-bottom:20px">
+        แสดงหน้าจอนี้กับเจ้าหน้าที่เพื่อรับของรางวัล 🌱</div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-again">🔀 เล่นใหม่</button>
+      </div>
+    </section>
 
-const q1_renewable = {
-  key: "renewable", category: "พลังงานหมุนเวียน", icon: "⚡", color: "#f2a900",
-  title: "แหล่งพลังงานใดต่อไปนี้เป็นแหล่งพลังงานหมุนเวียน?",
-  // ภาพที่ถูก 3 ภาพ
-  correct: [
-    {"label": "พลังงานแสงอาทิตย์", "emoji": "☀️", "img": "game/yes. พลังงานทดแทน 2_0.jpg", "type": "renewable"},
-    {"label": "พลังงานลม", "emoji": "🌬️", "img": "game/yes.พลังงานทดแทน 1_0.jpg", "type": "renewable"},
-    {"label": "พลังงานน้ำ", "emoji": "🌊", "img": "game/yes. พลังงานทดแทน 3_0.jpg", "type": "renewable"}
-  ],
-  // ภาพที่ผิด → เข้ากองข้อผิดรวม
-  wrong: [
-    {"label": "น้ำมันดิบ", "emoji": "🛢️", "img": "game/4 พลังงานทดแทน 4_0.jpg", "type": "none"},
-    {"label": "ถ่านหิน", "emoji": "🪨", "img": "game/4 พลังงานทดแทน 6_0.jpg", "type": "none"},
-    {"label": "น้ำมันเบนซิน", "emoji": "⛽", "img": "game/4 พลังงานทดแทน 56_0.jpg", "type": "none"}
-  ]
-};
+    <footer>ทิ้งขยะให้ถูกถัง ช่วยลดโลกร้อน 🌱</footer>
+  </div>
 
-const q2_globalWarming = {
-  key: "warming", category: "ลดภาวะโลกร้อน", icon: "🌡️", color: "#f2701c",
-  title: "พฤติกรรมใดช่วยลดภาวะโลกร้อน?",
-  // ภาพที่ถูก 3 ภาพ
-  correct: [
-    {"label": "ลดการใช้ถุงพลาสติก", "emoji": "🛍️", "img": "game2/yes. ลดโลกร้อน 1_0.jpg", "type": "warming"},
-    {"label": "ใช้เครื่องใช้ไฟฟ้าประหยัดพลังงาน", "emoji": "🔌", "img": "game2/yes. ลดโลกร้อย 2_0.jpg", "type": "warming"},
-    {"label": "ใช้ถุงผ้าแทนถุงพลาสติก", "emoji": "♻️", "img": "game2/yes. ลดโลกร้อย 3_0.jpg", "type": "warming"}
-  ],
-  // ภาพที่ผิด → เข้ากองข้อผิดรวม
-  wrong: [
-    {"label": "เผาไหม้น้ำมันเชื้อเพลิงรถยนต์", "emoji": "🚗", "img": "game2/no. ลดโลกร้อย 4_0.jpg", "type": "none"},
-    {"label": "ทิ้งขยะอย่างไม่เป็นระเบียบ", "emoji": "🗑️", "img": "game2/no. . ลดโลกร้อย 5_0.jpg", "type": "none"},
-    {"label": "เผาขยะ", "emoji": "🔥", "img": "game2/no. ลดโลกร้อย 6_0.jpg", "type": "none"}
-  ]
-};
+  <script>
+    /* =========================================================
+       ข้อมูลคำถาม — แยกตัวแปรของแต่ละข้อ
+       correct = ภาพที่ถูก 3 ภาพ (ใช้ครบทั้ง 3 เสมอ)
+       wrong   = ภาพที่ผิด → ทุกข้อรวมเป็น "กองข้อผิด" กองเดียว
+                 แต่ละรอบจะสุ่มข้อผิด 3 ภาพจากกองนี้
+       type    = ประเภทจริงของภาพนั้น (green / blue / red / none)
+                 ใช้กันไม่ให้สุ่มภาพที่จริง ๆ แล้ว "ถูก" สำหรับข้อนั้นมาเป็นข้อผิด
+                 เช่น ข้อถังสีแดง จะไม่สุ่ม "หลอดไฟ" จากข้อถังเขียวมาเป็นข้อผิด
+       ใส่รูปจริงได้ที่ img: 'images/xxx.png' (ถ้าว่าง จะใช้ emoji แทน)
+       ========================================================= */
 
-const q3_conservation = {
-  key: "conservation", category: "อนุรักษ์สิ่งแวดล้อม", icon: "🌿", color: "#1f9d5c",
-  title: "สิ่งใดต่อไปนี้เป็นมิตรต่อสิ่งแวดล้อม?",
-  // ภาพที่ถูก 3 ภาพ
-  correct: [
-    {"label": "ลดการใช้ถุงพลาสติก", "emoji": "🛍️", "img": "game3/yes. อนุรักษ์สิ่งแวดล้อม 1_0.jpg", "type": "conservation"},
-    {"label": "ไม่ใช้ถุงพลาสติกและฟิล์มพลาสติก", "emoji": "♻️", "img": "game3/yes. อนุรักษ์สิ่งแวดล้อม 2_0.jpg", "type": "conservation"},
-    {"label": "ลดการใช้แก้วและภาชนะพลาสติก", "emoji": "🥤", "img": "game3/yes. อนุรักษ์สิ่งแวดล้อม 3_0.jpg", "type": "conservation"}
-  ],
-  // ภาพที่ผิด → เข้ากองข้อผิดรวม
-  wrong: [
-    {"label": "ทิ้งขยะในป่า", "emoji": "🗑️", "img": "game3/no. อนุรักษ์สิ่งแวดล้อม 4_0.jpg", "type": "none"},
-    {"label": "ทิ้งขยะในแหล่งน้ำ", "emoji": "🏭", "img": "game3/no. อนุรักษ์สิ่งแวดล้อม 5_0.jpg", "type": "none"},
-    {"label": "การตัดไม้ทำลายป่า", "emoji": "🪓", "img": "game3/no.อนุรักษ์สิ่งแวดล้อม 6_0.jpg", "type": "none"}
-  ]
-};
+    const q1_renewable = {
+      key: "renewable", category: "พลังงานหมุนเวียน", icon: "⚡", color: "#f2a900",
+      title: "แหล่งพลังงานใดต่อไปนี้เป็นแหล่งพลังงานหมุนเวียน?",
+      // ภาพที่ถูก 3 ภาพ
+      correct: [
+        { "label": "พลังงานแสงอาทิตย์", "emoji": "☀️", "img": "game/yes.พลังงานทดแทน 1_0.jpg", "type": "renewable" },
+        { "label": "พลังงานลม", "emoji": "🌬️", "img": "game/yes. พลังงานทดแทน 2_0.jpg", "type": "renewable" },
+        { "label": "พลังงานไฟฟ้า", "emoji": "🌊", "img": "game/yes. พลังงานทดแทน 3_0.jpg", "type": "renewable" }
+      ],
+      // ภาพที่ผิด → เข้ากองข้อผิดรวม
+      wrong: [
+        { "label": "ขยะทุกชนิด", "emoji": "🛢️", "img": "game/4 พลังงานทดแทน 4_0.jpg", "type": "none" },
+        { "label": "น้ำมัน", "emoji": "🪨", "img": "game/4 พลังงานทดแทน 6_0.jpg", "type": "none" },
+        { "label": "น้ำมันดิบ", "emoji": "⛽", "img": "game/4 พลังงานทดแทน 56_0.jpg", "type": "none" }
+      ]
+    };
 
-const q4_greenBin = {
-  key: "green", category: "ขยะเปียก / ขยะอินทรีย์ (ถังสีเขียว)", icon: "🟢", color: "#1f9d5c",
-  title: "ขยะชนิดใดควรทิ้งลงถังสีเขียว?",
-  // ภาพที่ถูก 3 ภาพ
-  correct: [
-    {"label": "เปลือกผลไม้ เปลือกผัก และเศษอาหาร", "emoji": "🍌", "img": "game4/yes.ใส่ถังขยะสีเขียว 1 _0.jpg", "type": "green"},
-    {"label": "เศษพืชและเปลือกผลไม้", "emoji": "🍂", "img": "game4/yes.ใส่ถังขยะสีเขียว 2 _0.jpg", "type": "green"},
-    {"label": "เศษอาหารและขยะอินทรีย์", "emoji": "🥕", "img": "game4/yes.ใส่ถังขยะสีเขียว 3_0.jpg", "type": "green"}
-  ],
-  // ภาพที่ผิด → เข้ากองข้อผิดรวม
-  wrong: [
-    {"label": "หลอดไฟและขยะอิเล็กทรอนิกส์", "emoji": "💡", "img": "game4/yes.ใส่ถังขยะสีแดง 1 _0.jpg", "type": "red"},
-    {"label": "สีสเปรย์", "emoji": "🎨", "img": "game4/yes.ใส่ถังขยะสีแดง 2.jpg", "type": "red"},
-    {"label": "ถ่านไฟฉายและแบตเตอรี่", "emoji": "🔋", "img": "game4/yes.ใส่ถังขยะสีแดง 3_0.jpg", "type": "red"}
-  ]
-};
+    const q2_globalWarming = {
+      key: "warming", category: "ลดภาวะโลกร้อน", icon: "🌡️", color: "#f2701c",
+      title: "พฤติกรรมใดช่วยลดภาวะโลกร้อน?",
+      // ภาพที่ถูก 3 ภาพ
+      correct: [
+        { "label": "ลดการใช้ถุงพลาสติก", "emoji": "🛍️", "img": "game2/yes. ลดโลกร้อน 1_0.jpg", "type": "warming" },
+        { "label": "ใช้เครื่องใช้ไฟฟ้าประหยัดพลังงาน", "emoji": "🔌", "img": "game2/yes. ลดโลกร้อย 2_0.jpg", "type": "warming" },
+        { "label": "ใช้ถุงผ้าแทนถุงพลาสติก", "emoji": "♻️", "img": "game2/yes. ลดโลกร้อย 3_0.jpg", "type": "warming" }
+      ],
+      // ภาพที่ผิด → เข้ากองข้อผิดรวม
+      wrong: [
+        { "label": "เผาไหม้น้ำมันเชื้อเพลิงรถยนต์", "emoji": "🚗", "img": "game2/no. ลดโลกร้อย 4_0.jpg", "type": "none" },
+        { "label": "ทิ้งขยะอย่างไม่เป็นระเบียบ", "emoji": "🗑️", "img": "game2/no. . ลดโลกร้อย 5_0.jpg", "type": "none" },
+        { "label": "เผาขยะ", "emoji": "🔥", "img": "game2/no. ลดโลกร้อย 6_0.jpg", "type": "none" }
+      ]
+    };
 
-const q5_blueBin = {
-  key: "blue", category: "ขยะทั่วไป (ถังสีฟ้า)", icon: "🔵", color: "#2f7cf6",
-  title: "ขยะชนิดใดควรทิ้งลงถังสีฟ้า?",
-  // ภาพที่ถูก 3 ภาพ
-  correct: [
-    {"label": "ซองฟอยล์และบรรจุภัณฑ์", "emoji": "🍬", "img": "game5/yes.ใส่ถังขยะสีฟ้า 1_0.jpg", "type": "blue"},
-    {"label": "ซองขนมปังและขนมอบ", "emoji": "🍞", "img": "game5/yes.ใส่ถังขยะสีฟ้า 2_0.jpg", "type": "blue"},
-    {"label": "กล่องโฟมและภาชนะพลาสติก", "emoji": "🥡", "img": "game5/yes.ใส่ถังขยะสีฟ้า 3_0.jpg", "type": "blue"}
-  ],
-  // ภาพที่ผิด → เข้ากองข้อผิดรวม
-  wrong: [
-    {"label": "หลอดไฟและขยะอิเล็กทรอนิกส์", "emoji": "💡", "img": "game5/yes.ใส่ถังขยะสีแดง 1 _0.jpg", "type": "red"},
-    {"label": "สีสเปรย์", "emoji": "🎨", "img": "game5/yes.ใส่ถังขยะสีแดง 2_0.jpg", "type": "red"},
-    {"label": "เศษอาหารและขยะอินทรีย์", "emoji": "🥬", "img": "game5/yes.ใส่ถังขยะสีเขียว 3_0.jpg", "type": "green"}
-  ]
-};
+    const q3_conservation = {
+      key: "conservation", category: "อนุรักษ์สิ่งแวดล้อม", icon: "🌿", color: "#1f9d5c",
+      title: "สิ่งใดต่อไปนี้เป็นมิตรต่อสิ่งแวดล้อม?",
+      // ภาพที่ถูก 3 ภาพ
+      correct: [
+        { "label": "ลดการใช้ถุงพลาสติก", "emoji": "🛍️", "img": "game3/yes. อนุรักษ์สิ่งแวดล้อม 1_0.jpg", "type": "conservation" },
+        { "label": "ไม่ใช้ถุงพลาสติกและฟิล์มพลาสติก", "emoji": "♻️", "img": "game3/yes. อนุรักษ์สิ่งแวดล้อม 2_0.jpg", "type": "conservation" },
+        { "label": "ลดการใช้แก้วและภาชนะพลาสติก", "emoji": "🥤", "img": "game3/yes. อนุรักษ์สิ่งแวดล้อม 3_0.jpg", "type": "conservation" }
+      ],
+      // ภาพที่ผิด → เข้ากองข้อผิดรวม
+      wrong: [
+        { "label": "ทิ้งขยะในป่า", "emoji": "🗑️", "img": "game3/no. อนุรักษ์สิ่งแวดล้อม 4_0.jpg", "type": "none" },
+        { "label": "ทิ้งขยะในแหล่งน้ำ", "emoji": "🏭", "img": "game3/no. อนุรักษ์สิ่งแวดล้อม 5_0.jpg", "type": "none" },
+        { "label": "การตัดไม้ทำลายป่า", "emoji": "🪓", "img": "game3/no.อนุรักษ์สิ่งแวดล้อม 6_0.jpg", "type": "none" }
+      ]
+    };
 
-const q6_redBin = {
-  key: "red", category: "ขยะอันตราย (ถังสีแดง)", icon: "🔴", color: "#e5484d",
-  title: "ขยะชนิดใดควรทิ้งลงถังสีแดง?",
-  // ภาพที่ถูก 3 ภาพ
-  correct: [
-    {"label": "หลอดไฟและขยะอิเล็กทรอนิกส์", "emoji": "💡", "img": "game6/yes.ใส่ถังขยะสีแดง 1 _0.jpg", "type": "red"},
-    {"label": "สีสเปรย์", "emoji": "🎨", "img": "game6/yes.ใส่ถังขยะสีแดง 2_0.jpg", "type": "red"},
-    {"label": "ถ่านไฟฉายและแบตเตอรี่", "emoji": "🔋", "img": "game6/yes.ใส่ถังขยะสีแดง 3_0.jpg", "type": "red"}
-  ],
-  // ภาพที่ผิด → เข้ากองข้อผิดรวม
-  wrong: [
-    {"label": "เศษอาหารและขยะอินทรีย์", "emoji": "🥬", "img": "game6/yes.ใส่ถังขยะสีเขียว 3_0.jpg", "type": "green"},
-    {"label": "ซองขนมปังและลูกอม", "emoji": "🍿", "img": "game6/yes.ใส่ถังขยะสีฟ้า 1_0.jpg", "type": "blue"},
-    {"label": "วัสดุบรรจุภัณฑ์", "emoji": "🥤", "img": "game6/yes.ใส่ถังขยะสีฟ้า 2_0.jpg", "type": "blue"}
-  ]
-};
+    const q4_greenBin = {
+      key: "green", category: "ขยะเปียก / ขยะอินทรีย์ (ถังสีเขียว)", icon: "🟢", color: "#1f9d5c",
+      title: "ขยะชนิดใดควรทิ้งลงถังสีเขียว?",
+      // ภาพที่ถูก 3 ภาพ
+      correct: [
+        { "label": "เปลือกผลไม้ เปลือกผัก และเศษอาหาร", "emoji": "🍌", "img": "game4/yes.ใส่ถังขยะสีเขียว 1 _0.jpg", "type": "green" },
+        { "label": "เศษพืชและเปลือกผลไม้", "emoji": "🍂", "img": "game4/yes.ใส่ถังขยะสีเขียว 2 _0.jpg", "type": "green" },
+        { "label": "เศษอาหารและขยะอินทรีย์", "emoji": "🥕", "img": "game4/yes.ใส่ถังขยะสีเขียว 3_0.jpg", "type": "green" }
+      ],
+      // ภาพที่ผิด → เข้ากองข้อผิดรวม
+      wrong: [
+        { "label": "หลอดไฟและขยะอิเล็กทรอนิกส์", "emoji": "💡", "img": "game4/yes.ใส่ถังขยะสีแดง 1 _0.jpg", "type": "red" },
+        { "label": "สีสเปรย์", "emoji": "🎨", "img": "game4/yes.ใส่ถังขยะสีแดง 2.jpg", "type": "red" },
+        { "label": "ถ่านไฟฉายและแบตเตอรี่", "emoji": "🔋", "img": "game4/yes.ใส่ถังขยะสีแดง 3_0.jpg", "type": "red" }
+      ]
+    };
 
-const QUESTION_BANK = [q1_renewable, q2_globalWarming, q3_conservation, q4_greenBin, q5_blueBin, q6_redBin];
-const NEED = 3; // ต้องเลือก 3 ภาพ
+    const q5_blueBin = {
+      key: "blue", category: "ขยะทั่วไป (ถังสีฟ้า)", icon: "🔵", color: "#2f7cf6",
+      title: "ขยะชนิดใดควรทิ้งลงถังสีฟ้า?",
+      // ภาพที่ถูก 3 ภาพ
+      correct: [
+        { "label": "ซองฟอยล์และบรรจุภัณฑ์", "emoji": "🍬", "img": "game5/yes.ใส่ถังขยะสีฟ้า 1_0.jpg", "type": "blue" },
+        { "label": "ซองขนมปังและขนมอบ", "emoji": "🍞", "img": "game5/yes.ใส่ถังขยะสีฟ้า 2_0.jpg", "type": "blue" },
+        { "label": "กล่องโฟมและภาชนะพลาสติก", "emoji": "🥡", "img": "game5/yes.ใส่ถังขยะสีฟ้า 3_0.jpg", "type": "blue" }
+      ],
+      // ภาพที่ผิด → เข้ากองข้อผิดรวม
+      wrong: [
+        { "label": "หลอดไฟและขยะอิเล็กทรอนิกส์", "emoji": "💡", "img": "game5/yes.ใส่ถังขยะสีแดง 1 _0.jpg", "type": "red" },
+        { "label": "สีสเปรย์", "emoji": "🎨", "img": "game5/yes.ใส่ถังขยะสีแดง 2_0.jpg", "type": "red" },
+        { "label": "เศษอาหารและขยะอินทรีย์", "emoji": "🥬", "img": "game5/yes.ใส่ถังขยะสีเขียว 3_0.jpg", "type": "green" }
+      ]
+    };
 
-/* ================= Game logic (สุ่ม 1 ข้อ) ================= */
-{
-const $ = id => document.getElementById(id);
-let current = null, lastIdx = -1, selected = new Set(), answered = false;
+    const q6_redBin = {
+      key: "red", category: "ขยะอันตราย (ถังสีแดง)", icon: "🔴", color: "#e5484d",
+      title: "ขยะชนิดใดควรทิ้งลงถังสีแดง?",
+      // ภาพที่ถูก 3 ภาพ
+      correct: [
+        { "label": "หลอดไฟและขยะอิเล็กทรอนิกส์", "emoji": "💡", "img": "game6/yes.ใส่ถังขยะสีแดง 1 _0.jpg", "type": "red" },
+        { "label": "สีสเปรย์", "emoji": "🎨", "img": "game6/yes.ใส่ถังขยะสีแดง 2_0.jpg", "type": "red" },
+        { "label": "ถ่านไฟฉายและแบตเตอรี่", "emoji": "🔋", "img": "game6/yes.ใส่ถังขยะสีแดง 3_0.jpg", "type": "red" }
+      ],
+      // ภาพที่ผิด → เข้ากองข้อผิดรวม
+      wrong: [
+        { "label": "เศษอาหารและขยะอินทรีย์", "emoji": "🥬", "img": "game6/yes.ใส่ถังขยะสีเขียว 3_0.jpg", "type": "green" },
+        { "label": "ซองขนมปังและลูกอม", "emoji": "🍿", "img": "game6/yes.ใส่ถังขยะสีฟ้า 1_0.jpg", "type": "blue" },
+        { "label": "วัสดุบรรจุภัณฑ์", "emoji": "🥤", "img": "game6/yes.ใส่ถังขยะสีฟ้า 2_0.jpg", "type": "blue" }
+      ]
+    };
 
-const shuffle = arr => {
-  const a = [...arr];
-  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
-  return a;
-};
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const QUESTION_BANK = [q1_renewable, q2_globalWarming, q3_conservation, q4_greenBin, q5_blueBin, q6_redBin];
+    const NEED = 3; // ต้องเลือก 3 ภาพ
 
-function show(id){
-  ["screen-start","screen-game","screen-result"].forEach(s=>$(s).classList.add("hidden"));
-  $(id).classList.remove("hidden"); $(id).classList.remove("fade"); void $(id).offsetWidth; $(id).classList.add("fade");
-}
+    /* ================= Game logic (สุ่ม 1 ข้อ) ================= */
+    {
+      const $ = id => document.getElementById(id);
+      let current = null, lastIdx = -1, selected = new Set(), answered = false;
 
-function newGame(){
-  // สุ่ม 1 ข้อ (ไม่ซ้ำกับข้อล่าสุด)
-  let i;
-  do { i = Math.floor(Math.random()*QUESTION_BANK.length); } while(QUESTION_BANK.length>1 && i===lastIdx);
-  lastIdx = i;
-  const q = QUESTION_BANK[i];
-  // สุ่มภาพถูก 3 + ภาพผิด 3 แล้วสลับตำแหน่ง
-  // กองข้อผิดรวมจากทุกข้อ: ตัดภาพที่เป็นประเภทของข้อนี้ และตัดชื่อซ้ำ
-  const own = new Set(q.correct.map(o => o.label));
-  const seen = new Set();
-  const pool = QUESTION_BANK.flatMap(x => x.wrong).filter(o => {
-    if (o.type === q.key || own.has(o.label) || seen.has(o.label)) return false;
-    seen.add(o.label); return true;
-  });
-  const picks = [
-    ...q.correct.map(o => ({...o, correct:true})),
-    ...shuffle(pool).slice(0, 6 - NEED).map(o => ({...o, correct:false})),
-  ];
-  current = {...q, options: shuffle(picks)};
-  show("screen-game");
-  renderQuestion();
-}
+      const shuffle = arr => {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; }
+        return a;
+      };
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function renderQuestion(){
-  const q = current;
-  selected.clear(); answered = false;
-  $("q-cat").textContent = `${q.icon} ${q.category}`;
-  $("q-cat").style.background = q.color;
-  $("q-title").textContent = q.title;
-  updateHint();
-  $("feedback").textContent = ""; $("feedback").className = "feedback";
-  $("btn-check").classList.remove("hidden"); $("btn-check").disabled = true;
-  $("btn-next").classList.add("hidden");
+      function show(id) {
+        ["screen-start", "screen-game", "screen-result"].forEach(s => $(s).classList.add("hidden"));
+        $(id).classList.remove("hidden"); $(id).classList.remove("fade"); void $(id).offsetWidth; $(id).classList.add("fade");
+      }
 
-  const grid = $("grid"); grid.innerHTML = "";
-  q.options.forEach((opt,i)=>{
-    const b = document.createElement("button");
-    b.className = "opt"; b.type = "button";
-    const pic = opt.img
-      ? `<img src="${esc(opt.img)}" alt="${esc(opt.label)}" data-emoji="${esc(opt.emoji)}" onerror="this.parentNode.textContent=this.dataset.emoji">`
-      : esc(opt.emoji);
-    b.innerHTML = `<span class="mark">✓</span><div class="pic">${pic}</div><div class="lbl">${esc(opt.label)}</div>`;
-    b.addEventListener("click", ()=>toggle(i,b));
-    grid.appendChild(b);
-  });
-}
+      function newGame() {
+        // สุ่ม 1 ข้อ (ไม่ซ้ำกับข้อล่าสุด)
+        let i;
+        do { i = Math.floor(Math.random() * QUESTION_BANK.length); } while (QUESTION_BANK.length > 1 && i === lastIdx);
+        lastIdx = i;
+        const q = QUESTION_BANK[i];
+        // สุ่มภาพถูก 3 + ภาพผิด 3 แล้วสลับตำแหน่ง
+        // กองข้อผิดรวมจากทุกข้อ: ตัดภาพที่เป็นประเภทของข้อนี้ และตัดชื่อซ้ำ
+        const own = new Set(q.correct.map(o => o.label));
+        const seen = new Set();
+        const pool = QUESTION_BANK.flatMap(x => x.wrong).filter(o => {
+          if (o.type === q.key || own.has(o.label) || seen.has(o.label)) return false;
+          seen.add(o.label); return true;
+        });
+        const picks = [
+          ...q.correct.map(o => ({ ...o, correct: true })),
+          ...shuffle(pool).slice(0, 6 - NEED).map(o => ({ ...o, correct: false })),
+        ];
+        current = { ...q, options: shuffle(picks) };
+        show("screen-game");
+        renderQuestion();
+      }
 
-function updateHint(){
-  const n = selected.size;
-  $("q-hint").textContent = `เลือกให้ครบ ${NEED} ภาพ (เลือกแล้ว ${n}/${NEED})`;
-}
+      function renderQuestion() {
+        const q = current;
+        selected.clear(); answered = false;
+        $("q-cat").textContent = `${q.icon} ${q.category}`;
+        $("q-cat").style.background = q.color;
+        $("q-title").textContent = q.title;
+        updateHint();
+        $("feedback").textContent = ""; $("feedback").className = "feedback";
+        $("btn-check").classList.remove("hidden"); $("btn-check").disabled = true;
+        $("btn-next").classList.add("hidden");
 
-function toggle(i,el){
-  if(answered) return;
-  if(selected.has(i)){ selected.delete(i); el.classList.remove("selected"); }
-  else{
-    if(selected.size >= NEED) return;
-    selected.add(i); el.classList.add("selected");
-  }
-  updateHint();
-  $("btn-check").disabled = selected.size !== NEED;
-}
+        const grid = $("grid"); grid.innerHTML = "";
+        q.options.forEach((opt, i) => {
+          const b = document.createElement("button");
+          b.className = "opt"; b.type = "button";
+          const pic = opt.img
+            ? `<img src="${esc(opt.img)}" alt="${esc(opt.label)}" data-emoji="${esc(opt.emoji)}" onerror="this.parentNode.textContent=this.dataset.emoji">`
+            : esc(opt.emoji);
+          b.innerHTML = `<span class="mark">✓</span><div class="pic">${pic}</div><div class="lbl">${esc(opt.label)}</div>`;
+          b.addEventListener("click", () => toggle(i, b));
+          grid.appendChild(b);
+        });
+      }
 
-function check(){
-  if(selected.size !== NEED || answered) return;
-  answered = true;
-  let r = 0;
-  [...$("grid").children].forEach((el,i)=>{
-    const opt = current.options[i]; el.disabled = true;
-    el.classList.remove("selected");
-    const mark = el.querySelector(".mark");
-    if(selected.has(i)){
-      if(opt.correct){ el.classList.add("right"); mark.textContent="✓"; r++; }
-      else { el.classList.add("wrong"); mark.textContent="✕"; }
-    } else if(opt.correct){ el.classList.add("missed"); }
-    else { el.classList.add("dim"); }
-  });
-  const ok = r === NEED;
-  const btn = $("btn-next");
-  $("btn-check").classList.add("hidden");
-  btn.classList.remove("hidden");
-  if(ok){
-    $("feedback").textContent = `🎉 ถูกต้องครบทั้ง 3 ภาพ!`;
-    $("feedback").className = "feedback ok";
-    btn.textContent = `🎁 รับของรางวัล`;
-    btn.onclick = ()=>{ $("r-cat").textContent = `${current.icon} ${current.category}`; show("screen-result"); };
-  }else{
-    $("feedback").textContent = `😅 ยังไม่ถูก (ถูก ${r}/3) — กรอบเส้นประคือคำตอบที่ถูก`;
-    $("feedback").className = "feedback bad";
-    btn.textContent = `🔀 ลองข้อใหม่`;
-    btn.onclick = newGame;
-  }
-}
+      function updateHint() {
+        const n = selected.size;
+        $("q-hint").textContent = `เลือกให้ครบ ${NEED} ภาพ (เลือกแล้ว ${n}/${NEED})`;
+      }
 
-$("btn-start").addEventListener("click", newGame);
-$("btn-check").addEventListener("click", check);
-$("btn-again").addEventListener("click", ()=>show("screen-start"));
-$("btn-shuffle").addEventListener("click", newGame);
-}
-</script>
+      function toggle(i, el) {
+        if (answered) return;
+        if (selected.has(i)) { selected.delete(i); el.classList.remove("selected"); }
+        else {
+          if (selected.size >= NEED) return;
+          selected.add(i); el.classList.add("selected");
+        }
+        updateHint();
+        $("btn-check").disabled = selected.size !== NEED;
+      }
+
+      function check() {
+        if (selected.size !== NEED || answered) return;
+        answered = true;
+        let r = 0;
+        [...$("grid").children].forEach((el, i) => {
+          const opt = current.options[i]; el.disabled = true;
+          el.classList.remove("selected");
+          const mark = el.querySelector(".mark");
+          if (selected.has(i)) {
+            if (opt.correct) { el.classList.add("right"); mark.textContent = "✓"; r++; }
+            else { el.classList.add("wrong"); mark.textContent = "✕"; }
+          } else if (opt.correct) { el.classList.add("missed"); }
+          else { el.classList.add("dim"); }
+        });
+        const ok = r === NEED;
+        const btn = $("btn-next");
+        $("btn-check").classList.add("hidden");
+        btn.classList.remove("hidden");
+        if (ok) {
+          $("feedback").textContent = `🎉 ถูกต้องครบทั้ง 3 ภาพ!`;
+          $("feedback").className = "feedback ok";
+          btn.textContent = `🎁 รับของรางวัล`;
+          btn.onclick = () => { $("r-cat").textContent = `${current.icon} ${current.category}`; show("screen-result"); };
+        } else {
+          $("feedback").textContent = `😅 ยังไม่ถูก (ถูก ${r}/3) — กรอบเส้นประคือคำตอบที่ถูก`;
+          $("feedback").className = "feedback bad";
+          btn.textContent = `🔀 ลองข้อใหม่`;
+          btn.onclick = newGame;
+        }
+      }
+
+      $("btn-start").addEventListener("click", newGame);
+      $("btn-check").addEventListener("click", check);
+      $("btn-again").addEventListener("click", () => show("screen-start"));
+      $("btn-shuffle").addEventListener("click", newGame);
+    }
+  </script>
 </body>
+
 </html>
